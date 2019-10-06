@@ -1,4 +1,4 @@
-# Ordinary Least Squares
+# Ordinary Least Squares (Linear Regression)
 
 Ordinary Least Squares (OLS) is a statistical method that produces a best-fit line between some outcome variable **Y** and any number of predictor variables **X1, X2, X3, ...**. These predictor variables may also be called independent variables or right-hand-side variables.
 
