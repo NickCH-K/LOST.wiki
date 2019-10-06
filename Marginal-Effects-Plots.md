@@ -13,7 +13,7 @@ A marginal effects plot displays the effect of **X** on **Y** for different valu
 ## Also Consider
 
 - Consider performing a [[power analysis of interaction terms|power analysis for interactions]] before running your analysis to see whether you have the statistical power for your interactions
-- [[Average marginal effects|average marginal effects]] can be used to get a single marginal effect averaged over your sample, rather than showing how it varies across the sample.
+- [[Average marginal effects|average marginal effects]] or [[marginal effects at the mean|marginal effects at the mean]] can be used to get a single marginal effect averaged over your sample, rather than showing how it varies across the sample.
 
 # Implementations
 
