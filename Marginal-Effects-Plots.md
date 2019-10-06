@@ -8,6 +8,7 @@ A marginal effects plot displays the effect of **X** on **Y** for different valu
 
 - Interactions often have poor statistical power, and you will need a lot of observations to tell if the effect of **X** on **Y** is different for Group 1 than it is for Group 2.
 - Make sure your graph has clearly labeled axes, so readers can tell whether your y-axis is the predicted value of **Y** or the marginal effect of **X** on **Y**.
+- A marginal effects plot will look pretty different depending on whether the variable the effect is interacted with is a continuous variable (in which case the graph will often be a smooth line plot) or a discrete or factor variable (in which case bar plots are more common). 
 
 ## Also Consider
 
