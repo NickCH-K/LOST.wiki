@@ -50,6 +50,7 @@ interplot(cubic_model,
        y = "Marginal Effect of Listings")
 # Try setting var2 = "date" to get the effect of listings at different values of date
 ```
+This results in:
 
 ## Stata
 
@@ -66,16 +67,12 @@ regress wage c.tenure##c.tenure
 * Put the variable we're interested in getting the effect of in dydx()
 * And the values we want to evaluate it at in at()
 margins, dydx(tenure) at(tenure = (0(1)26))
+* (If we had interacted with another variable, say age, we would specify similarly, 
+* with at(age = (start(count-by)end)))
 
 * Then, marginsplot
 * The recast() and recastci() options make the effect/CI show up as a line/area
 * Remove to get points/lines instead.
 marginsplot, xtitle("Tenure") ytitle("Marginal Effect of Tenure") recast(line) recastci(rarea)
-
-* We add an interaction and specify at() differently to get the 
-* interaction with other variables
-regress wage c.tenure##i.married
-margins, dydx(tenure) at(married = (0(1)1))
-* recast(bar) is useful for unordered factor variables like married
-marginsplot, xtitle("Marital Status") ytitle("Marginal Effect of Tenure") recast(bar)
 ```
+This results in:
