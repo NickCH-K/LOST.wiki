@@ -51,18 +51,31 @@ interplot(cubic_model,
 # Try setting var2 = "date" to get the effect of listings at different values of date
 ```
 
-## NAME OF LANGUAGE/SOFTWARE 2 WHICH HAS MULTIPLE APPROACHES
+## Stata
 
-There are two ways to perform this technique in language/software 2.
+We will use the `marginsplot` command, which requires Stata 12 or higher.
 
-First, explanation of what is different about the first way:
+```stata
+* Load in the National Longitudinal Survey of Youth - Women sample
+sysuse nlsw88.dta
 
-```identifier for language type, see this page: https://github.com/jmm/gfm-lang-ids/wiki/GitHub-Flavored-Markdown-%28GFM%29-language-IDs
-Commented code demonstrating the technique
-```
+* Perform a regression with a nonlinear term
+regress wage c.tenure##c.tenure
 
-Second, explanation of what is different about the second way:
+* Use margins to calculate the marginal effects
+* Put the variable we're interested in getting the effect of in dydx()
+* And the values we want to evaluate it at in at()
+margins, dydx(tenure) at(tenure = (0(1)26))
 
-```identifier for language type, see this page: https://github.com/jmm/gfm-lang-ids/wiki/GitHub-Flavored-Markdown-%28GFM%29-language-IDs
-Commented code demonstrating the technique
+* Then, marginsplot
+* The recast() and recastci() options make the effect/CI show up as a line/area
+* Remove to get points/lines instead.
+marginsplot, xtitle("Tenure") ytitle("Marginal Effect of Tenure") recast(line) recastci(rarea)
+
+* We add an interaction and specify at() differently to get the 
+* interaction with other variables
+regress wage c.tenure##i.married
+margins, dydx(tenure) at(married = (0(1)1))
+* recast(bar) is useful for unordered factor variables like married
+marginsplot, xtitle("Marital Status") ytitle("Marginal Effect of Tenure") recast(bar)
 ```
