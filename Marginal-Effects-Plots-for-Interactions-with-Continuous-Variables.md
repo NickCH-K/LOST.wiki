@@ -51,6 +51,7 @@ interplot(cubic_model,
 # and then in interplot set var2 = "date" to get the effect of listings at different values of date
 ```
 This results in:
+
 [[https://github.com/NickCH-K/LOST/blob/master/Pictures/Marginal-Effects-Plots-for-Interactions-with-Continuous-Variables/r_marginal_effect_continuous_interaction.png|alt=Marginal effect of listings varying over listings, produced with R.]]
 
 ## Stata
@@ -77,4 +78,5 @@ margins, dydx(tenure) at(tenure = (0(1)26))
 marginsplot, xtitle("Tenure") ytitle("Marginal Effect of Tenure") recast(line) recastci(rarea)
 ```
 This results in:
+
 [[https://github.com/NickCH-K/LOST/blob/master/Pictures/Marginal-Effects-Plots-for-Interactions-with-Continuous-Variables/stata_marginal_effects_continuous_interaction.png|alt=Marginal effect of tenure varying over tenure, produced with Stata.]]
