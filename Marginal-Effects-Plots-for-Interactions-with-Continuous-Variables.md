@@ -1,8 +1,8 @@
-# Marginal Effects Plots for Continuous Variables
+# Marginal Effects Plots for Interactions with Continuous Variables
 
 In many contexts, the effect of one variable on another might be allowed to vary. For example, the relationship between income and mortality is nonlinear, so the effect of an additional dollar of income on mortality is different for someone earning $20,000/year than for someone earning $100,000/year. Or maybe the relationship between income and mortality differs depending on how many years of education you have.
 
-A marginal effects plot displays the effect of **X** on **Y** for different values of **Z** (or **X**). The plot will often include confidence intervals as well.
+A marginal effects plot displays the effect of **X** on **Y** for different values of **Z** (or **X**). The plot will often include confidence intervals as well. The same code will often work if there's not an explicit interaction, but you are, for example, estimating a logit model where the effect of one variable changes with the values of the others.
 
 To see how the effect of **X** varies for different values of **Z** when **Z** is a discrete or factor variable, see [[Marginal Effects Plots for Discrete Variables|marginal effects plots for discrete variables]].
 
