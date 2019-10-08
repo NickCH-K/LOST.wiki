@@ -15,12 +15,12 @@ In long format, there is one row per individual per time period:
 
 | Individual | FixedCharacteristic | Year | TimeVarying |
 |------------|---------------------|------|-------------|
-| 1 | C | 1990 | 16 |
-| 1 | C | 1991 | 20 |
-| 1 | C | 1992 | 22 |
-| 2 | H | 1990 | 23.4 |
-| 2 | H | 1991 | 10 |
-| 2 | H | 1992 | 14 |
+| 1          | C                   | 1990 | 16          |
+| 1          | C                   | 1991 | 20          |
+| 1          | C                   | 1992 | 22          |
+| 2          | H                   | 1990 | 23.4        |
+| 2          | H                   | 1991 | 10          |
+| 2          | H                   | 1992 | 14          |
 
 This format makes it easy to run models like [[fixed effects|fixed effects]]. 
 
@@ -69,7 +69,7 @@ billboard_long <- pivot_longer(billboard,
                                names_to = "week",
                                names_prefix = "wk",
                                values_to = "position",
-                               values_drop_na =TRUE)
+                               values_drop_na = TRUE)
 # values_drop_na says to drop any rows containing missing values of position.
 # If reshaping to create multiple variables, see the names_sep or names_pattern options.
 ```
