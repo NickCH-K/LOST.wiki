@@ -38,35 +38,56 @@ Reshaping is the method of converting wide-format data to long and [[vice versa|
 
 # Implementations
 
-## NAME OF LANGUAGE/SOFTWARE 1
+## R
 
-```identifier for language type, see this page: https://github.com/jmm/gfm-lang-ids/wiki/GitHub-Flavored-Markdown-%28GFM%29-language-IDs
-Commented code demonstrating the technique
+There are many ways to reshape in R, including base-R `reshape` and the deprecated `reshape2::melt` and `cast` and `tidyr::gather` and `spread`. We will be using the `tidyr` package function `pivot_longer`, which requires `tidyr` version 1.0.0 or later.
+
+```r
+# install.packages('tidyr')
+library(tidyr)
+
+# Load in billboard, which has one row per song
+# and one variable per week, for its chart position each week
+data("billboard")
+
+# If we look at the data, we'll see that we have:
+# identifying information in "artist" and "track"
+# A variable consistent within individuals "date.entered"
+# and a bunch of variables containing position information
+# all named wk and then a number
+names(billboard)
+```
+
+Now we think:
+1. Think about the set of variables that contain time-varying information. Here's it's `wk1-wk76`. So we can give a list of all the variables we want to widen using the `tidyselect` helper function `starts_with()`: `starts_with("wk")`. This list of variable names will be our `col` argument.
+2. Think about what we want the new variables to be called. I'll call the week time variable "week" (this will be the `names_to` argument, and the data values currently stored in `wk1-wk76` is the "position" (`values_to`).
+3. Think about the values you want to be in your new time variable. The column names are `wk1-wk76` but we want the variable to have 1-76 instead, so we'll take out the "wk" with `names_prefix = "wk"`.
+
+```r
+billboard_long <- pivot_longer(billboard,
+                               col = starts_with("wk"),
+                               names_to = "week",
+                               names_prefix = "wk",
+                               values_to = "position",
+                               values_drop_na =TRUE)
+# values_drop_na says to drop any rows containing missing values of position.
+# If reshaping to create multiple variables, see the names_sep or names_pattern options.
 ```
 
 ## Stata
 
-```
+```stata
 * Load blood pressure data in wide format, which contains
 * bp_before and bp_after
 sysuse bpwide.dta
+```
 
-* (1)
-* Think about the set of variables that identify individuals
-* Here it's patient
-* this will go in i(), so we have i(patient)
+The next steps involve thinking:
+1. Think about the set of variables that identify individuals. Here it's `patient`. This will go in `i()`, so we have `i(patient)`.
+2. Think about the set of variables that vary across time. Here's it's `bp_`. Note the inclusion of the `_`, so that "before" and "after" will be our time periods. This will be one of our "stub"s.
+3. Think about what we want the new time variable to be called. I'll just call it "time", and this goes in `j()`, so we have `j(time)`.
 
-* (2)
-* Think about the set of variables that vary across time
-* here's it's bp_
-* Note the inclusion of the _, so that "before" and "after"
-* will be our time periods
-* this will be one of our "stub"s
-
-* (3)
-* Think about what we want the new time variable to be called
-* I'll just call it "time", and this goes in j(), so we have j(time)
-
+```stata
 * Syntax is:
 * reshape long stub, i(individualvars) j(newtimevar)
 * So we have
@@ -75,5 +96,4 @@ reshape long bp_ i(patient) j(time) s
 * Note that simply typing 
 reshape
 * will show the syntax for the function
-
 ```
