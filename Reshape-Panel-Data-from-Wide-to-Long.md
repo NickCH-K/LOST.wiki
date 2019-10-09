@@ -60,7 +60,7 @@ names(billboard)
 
 Now we think:
 1. Think about the set of variables that contain time-varying information. Here's it's `wk1-wk76`. So we can give a list of all the variables we want to widen using the `tidyselect` helper function `starts_with()`: `starts_with("wk")`. This list of variable names will be our `col` argument.
-2. Think about what we want the new variables to be called. I'll call the week time variable "week" (this will be the `names_to` argument, and the data values currently stored in `wk1-wk76` is the "position" (`values_to`).
+2. Think about what we want the new variables to be called. I'll call the week time variable "week" (this will be the `names_to` argument), and the data values currently stored in `wk1-wk76` is the "position" (`values_to`).
 3. Think about the values you want to be in your new time variable. The column names are `wk1-wk76` but we want the variable to have 1-76 instead, so we'll take out the "wk" with `names_prefix = "wk"`.
 
 ```r
