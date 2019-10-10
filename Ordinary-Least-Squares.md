@@ -42,3 +42,14 @@ sysuse auto.dta
 * and headroom, trunk, and weight as predictors
 regress mpg headroom trunk weight
 ```
+
+## Python
+
+```python
+'''Load R Datasets'''
+mtcars = sm.datasets.get_rdataset("mtcars").data
+# Fit OLS regression model to mtcars
+results = smf.ols(formula= 'mpg ~ cyl + hp + wt', data= mtcars).fit()
+# Look at the results
+print(results.summary())
+```
