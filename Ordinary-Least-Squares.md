@@ -49,7 +49,20 @@ regress mpg headroom trunk weight
 '''Load R Datasets'''
 mtcars = sm.datasets.get_rdataset("mtcars").data
 # Fit OLS regression model to mtcars
-results = smf.ols(formula= 'mpg ~ cyl + hp + wt', data= mtcars).fit()
-# Look at the results
-print(results.summary())
+ols = smf.ols(formula= 'mpg ~ cyl + hp + wt', data= mtcars).fit()
+# Look at the OLS results
+print(ols.summary())
+```
+
+## SAS
+
+```sas
+/* Load Data */
+proc import datafile="C:mtcars.dbf" 
+   out=fromr dbms=dbf;
+run;
+/* OLS regression */
+proc reg;
+   model mpg = cyl hp wt;
+run; 
 ```
