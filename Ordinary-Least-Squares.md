@@ -18,6 +18,17 @@ For more information about OLS, see [Wikipedia: Ordinary Least Squares](https://
 
 # Implementations
 
+## Python
+
+```python
+'''Load R Datasets'''
+mtcars = sm.datasets.get_rdataset("mtcars").data
+# Fit OLS regression model to mtcars
+ols = smf.ols(formula= 'mpg ~ cyl + hp + wt', data= mtcars).fit()
+# Look at the OLS results
+print(ols.summary())
+```
+
 ## R
 
 ```r
@@ -32,28 +43,6 @@ olsmodel <- lm(mpg~cyl+hp+wt,data=mtcars)
 summary(olsmodel)
 ```
 
-## Stata
-
-```stata
-* Load auto data
-sysuse auto.dta
-
-* Run OLS using the auto data, with mpg as the outcome variable
-* and headroom, trunk, and weight as predictors
-regress mpg headroom trunk weight
-```
-
-## Python
-
-```python
-'''Load R Datasets'''
-mtcars = sm.datasets.get_rdataset("mtcars").data
-# Fit OLS regression model to mtcars
-ols = smf.ols(formula= 'mpg ~ cyl + hp + wt', data= mtcars).fit()
-# Look at the OLS results
-print(ols.summary())
-```
-
 ## SAS
 
 ```sas
@@ -65,4 +54,15 @@ run;
 proc reg;
    model mpg = cyl hp wt;
 run; 
+```
+
+## Stata
+
+```stata
+* Load auto data
+sysuse auto.dta
+
+* Run OLS using the auto data, with mpg as the outcome variable
+* and headroom, trunk, and weight as predictors
+regress mpg headroom trunk weight
 ```
