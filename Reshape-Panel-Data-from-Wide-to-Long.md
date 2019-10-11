@@ -104,7 +104,7 @@ With especially large datasets, the [Gtools](https://gtools.readthedocs.io/en/la
 * First, we will create a toy dataset that is very large to demonstrate the speed gains 
 clear all // Clear memory
 set rmsg on // Turn on return message to see command run time
-set obs 15000000 // Set data size to 20 million observations
+set obs 15000000 // Set data size to 15 million observations
 generate person_id = _n // Create an ID variable 
 ssc install gtools // Installs Gtools
 
