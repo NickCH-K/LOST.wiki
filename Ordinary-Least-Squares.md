@@ -70,10 +70,10 @@ regress mpg headroom trunk weight
 ## Gretl
 
 ```gretl
-* Load auto data
+# Load auto data
 open auto.gdt
 
-* Run OLS using the auto data, with mpg as the outcome variable
-* and headroom, trunk, and weight as predictors
+# Run OLS using the auto data, with mpg as the outcome variable
+# and headroom, trunk, and weight as predictors
 ols mpg const headroom trunk weight
 ```
