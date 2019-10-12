@@ -77,3 +77,16 @@ open auto.gdt
 # and headroom, trunk, and weight as predictors
 ols mpg const headroom trunk weight
 ```
+
+## Matlab
+
+```Matlab
+% Load auto data
+load('auto.mat')
+
+% Run OLS using the auto data, with mpg as the outcome variable
+% and headroom, trunk, and weight as predictors
+
+intercept = ones(length(headroom),1);
+X = [intercept headroom trunk weight];
+[b,bint,r,rint,stats] = regress(mpg,X);
