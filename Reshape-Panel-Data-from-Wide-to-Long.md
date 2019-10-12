@@ -101,22 +101,28 @@ reshape
 With especially large datasets, the [Gtools](https://gtools.readthedocs.io/en/latest/index.html) package provides a much faster version of reshape known as greshape. The syntax can function exactly the same, though they provide alternative syntax that you may find more intuitive. 
 
 ```stata
-* First, we will create a toy dataset that is very large to demonstrate the speed gains 
-clear all // Clear memory
-set rmsg on // Turn on return message to see command run time
-set obs 15000000 // Set data size to 15 million observations
-generate person_id = _n // Create an ID variable 
-ssc install gtools // Installs Gtools
+* If necessary, install gtools
+* ssc install gtools
 
-*Create 4 separate fake test scores per student 
+* First, we will create a toy dataset that is very large to demonstrate the speed gains 
+* Clear memory
+clear all 
+* Turn on return message to see command run time
+set rmsg on 
+* Set data size to 15 million observations
+set obs 15000000 
+* Create an ID variable 
+generate person_id = _n 
+
+* Create 4 separate fake test scores per student 
 generate test_score1 = round(rnormal(180, 30))
 generate test_score2 = round(rnormal(180, 30))
 generate test_score3 = round(rnormal(180, 30))
 generate test_score4 = round(rnormal(180, 30))
 
-// Demonstrate the comparative speed of these two Reshape approaches 
+* Demonstrate the comparative speed of these two Reshape approaches 
 	
-*The traditional reshape command
+* The traditional reshape command
 preserve 
 reshape long test_score, i(person_id) j(test_number) 
 restore 
