@@ -15,7 +15,7 @@ R can run a logit regression using the `glm()` function. However, to get margina
 
 ```r
 # If necessary, install the mfx package
-# install.packages('margins')
+# install.packages('mfx')
 # mfx is only needed for the marginal effect, not the regression itself
 library(mfx)
 
