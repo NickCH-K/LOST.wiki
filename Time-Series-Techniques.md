@@ -2,6 +2,7 @@ This is a list of the time series techniques with pages on LOST:
 
 * [[Serial Correlation|Serial Correlation]]
 * [[Stationarity and Weak Dependence|Stationarity and Weak Dependence]]
+* [[Granger Causality |Granger Causality]]
 * [[Auto-regressive Model |AR Model]]
 * [[Moving Average Model |MA Model]]
 * [[ARMA Model |ARMA Model]]
