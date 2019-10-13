@@ -1,6 +1,6 @@
 # Logit Regressions
 
-A logistical regression (Logit) is a statistical method for a best-fit line between a binary [0/1] outcome variable **Y** and any number of independent variables. Logit regressions follow are [logistical distribution](https://en.wikipedia.org/wiki/Logistic_distribution) and are bounded between 0 and 1. 
+A logistical regression (Logit) is a statistical method for a best-fit line between a binary [0/1] outcome variable **Y** and any number of independent variables. Logit regressions follow a [logistical distribution](https://en.wikipedia.org/wiki/Logistic_distribution) and the predicted probabilities are bounded between 0 and 1. 
 
 For more information about Logit, see [Wikipedia: Logit](https://en.wikipedia.org/wiki/Logit).
 
@@ -9,6 +9,33 @@ For more information about Logit, see [Wikipedia: Logit](https://en.wikipedia.or
 - To obtain the marginal effect, you need to perform a post-estimation command to discover the marginal effect. In general, you can 'eye-ball' the marginal effect by dividing the logit beta coefficient by 4.
 
 # Implementations
+
+## R
+R can run a logit regression using the `glm()` function. However, to get marginal effects you will need to calculate them by hand or use a package. We will use the `mfx` package, although the `margins` package is another good option, which produces tidy model output.
+
+```r
+# If necessary, install the mfx package
+# install.packages('margins')
+# mfx is only needed for the marginal effect, not the regression itself
+library(mfx)
+
+# Load mtcars data
+data(mtcars)
+
+# Use the glm() function to run logit
+# Here we are predicting engine type using 
+# miles per gallon and number of cylinders as predictors
+my_logit <- glm(vs ~ mpg + cyl, data = mtcars,
+                family = binomial(link = 'logit'))
+# The family argument says we are working with binary data
+# and using a logit link function (rather than, say, probit)
+
+# The results
+summary(my_logit)
+
+# Marginal effects
+logitmfx(vs ~ mpg + cyl, data = mtcars)
+```
 
 ## Stata
 
@@ -20,5 +47,5 @@ sysuse auto.dta
 logit foreign mpg weight headroom trunk
 
 * Recover the Marginal Effects (Beta Coefficient in OLS)
-dydx *
+margins, dydx(*)
 ```
