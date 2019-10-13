@@ -1,6 +1,6 @@
 # Logit Regressions
 
-A logistical regression (Logit) is a statistical method for a best-fit line between a binary (0/1) outcome variable **Y** and any number of independent variables. Logit regressions follow are [logistical distribution](https://en.wikipedia.org/wiki/Logistic_distribution) and are bounded between 0 and 1. 
+A logistical regression (Logit) is a statistical method for a best-fit line between a binary [0/1] outcome variable **Y** and any number of independent variables. Logit regressions follow are [logistical distribution](https://en.wikipedia.org/wiki/Logistic_distribution) and are bounded between 0 and 1. 
 
 For more information about Logit, see [Wikipedia: Logit](https://en.wikipedia.org/wiki/Logit).
 
