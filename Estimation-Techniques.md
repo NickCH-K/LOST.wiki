@@ -11,3 +11,4 @@ This is a list of the estimation techniques with pages on LOST:
 * [[Differences in Differences|Diff n Diff Estimation]]
 * [[Regression Discontinuity Design|RDD Estimation]]
 * [[Propensity Score Matching|PSM Estimation]]
+* [[Event Study Estimation|Event Study]]
