@@ -2,6 +2,7 @@ Categories
 * [[Data Manipulation|data manipulation techniques]]
 * [[Summary Statistics|summary techniques]]
 * [[Estimation|estimation techniques]]
+* [[Causal Identification|Casual Identification Techniques]]
 * [[Time Series|time series techniques]]
 * [[Machine Learning|machine learning techniques]]
 * [[Geo-spatial|geo-spatial techniques]]
