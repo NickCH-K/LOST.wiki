@@ -16,7 +16,7 @@ For more information about Probit, see [Wikipedia: Probit](https://en.wikipedia.
 * Load auto data
 sysuse auto.dta
 
-* Logit Estimation
+* Probi Estimation
 probit foreign mpg weight headroom trunk
 
 * Recover the Marginal Effects (Beta Coefficient in OLS)
