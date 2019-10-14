@@ -38,3 +38,4 @@ These ways of combining data are referred to by different names across different
 
 Guide to Different Combination types: 
 * [Vertical combination](https://github.com/NickCH-K/LOST/wiki/Combining-Datasets:-Vertical-Combination)
+* [Combining Datasets: Horizontal Combination (Deterministic)](https://github.com/NickCH-K/LOST/wiki/Combining-Datasets:-Horizontal-Combination-(Deterministic))
