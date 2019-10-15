@@ -7,6 +7,26 @@ When combining two datasets that collect the same information about different pe
 
 # Implementations
 
+## R
+
+There are several ways to vertically combine data sets in R, including `rbind`. We will use the `dplyr` function `bind_rows`, which allows the two data sets to combine even if they don't contain the exact same set of variables.
+
+```
+# If necessary, install dplyr
+# install.packages('dplyr')
+library(dplyr)
+
+# Load in mtcars data
+data(mtcars)
+
+# Split it in two, so we can combine them back together
+mtcars1 <- mtcars[1:10,]
+mtcars2 <- mtcars[11:32,]
+
+# Use bind_rows to vertically combine the data sets
+mtcarswhole <- bind_rows(mtcars1, mtcars2)
+```
+
 ## Stata
 
 ```stata
