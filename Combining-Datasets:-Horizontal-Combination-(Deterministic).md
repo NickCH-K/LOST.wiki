@@ -7,6 +7,7 @@ Because we expect such identifiers to be unique to an individual (unlike many na
 * For any number of reasons, one or both of the datasets may have more than one observation per unit or individual. That may be for a good reason -- such as havinng multiple test scores for the same student because they took exams at different points in time -- or it may be redundant information. Understanding the structure of your data is key before embarking on a deterministic merge. 
 * It is a good idea to have a clear sense of how much overlap you anticipate across your datasets. It is important to examine the results of your merge and see if it matches the amount the overlap you expected. Subtle differences in a matching variable (e.g. if leading zeroes are present in an ID variable for one variable but not another) can be a source of major headaches for your analysis if not caught early. If something looks weird in your results later in the project, trouble with a merge is a common cause. So check your merge results early and often. 
 
+# Implementations
 
 ## Stata 
 
