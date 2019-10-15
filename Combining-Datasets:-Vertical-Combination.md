@@ -39,9 +39,11 @@ You can also append multiple datasets at once, by simple listing both datasets s
 
 ```stata
 * Load California Population data
-webuse http://www.stata-press.com/data/r14/capop.dta // Import data from the web 
+* Import data from the web 
+webuse http://www.stata-press.com/data/r14/capop.dta 
 
-append using http://www.stata-press.com/data/r14/ilpop.dta http://www.stata-press.com/data/r14/txpop.dta // Merge on Illinois and Texas population data from the web 
+* Merge on Illinois and Texas population data from the web 
+append using http://www.stata-press.com/data/r14/ilpop.dta http://www.stata-press.com/data/r14/txpop.dta 
 ```
 Note that, if there are columns in one but not the other of the datasets, Stata will still append the two datasets, but observations from the dataset that did not contain those columns will have their values for that variable set to missing. 
 
