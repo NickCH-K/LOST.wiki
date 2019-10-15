@@ -13,11 +13,6 @@
 
 # Implementations
 
-## NAME OF LANGUAGE/SOFTWARE 1
-
-```identifier for language type, see this page: https://github.com/jmm/gfm-lang-ids/wiki/GitHub-Flavored-Markdown-%28GFM%29-language-IDs
-Commented code demonstrating the technique
-```
 ## R
 
 ```r
