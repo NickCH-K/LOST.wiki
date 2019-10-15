@@ -9,6 +9,32 @@ Because we expect such identifiers to be unique to an individual (unlike many na
 
 # Implementations
 
+## R
+
+There are several ways to combine data sets horizontally in R, including base-R `merge` and several different approaches in the `data.table` package. We will be using the `join` functions in the `dplyr` package.
+
+```r
+# If necessary, install dplyr
+# install.packages('dplyr')
+library(dplyr)
+
+# This data set contains information on GDP in local currency
+GDP2018 <- data.frame(Country = c("UK", "USA", "France"),
+                  Currency = c("Pound", "Dollar", "Euro"),
+                  GDPTrillions = c(2.1, 20.58, 2.78))
+# This data set contains dollar exchange rates
+DollarValue2018 <- data.frame(Currency = c("Euro", "Pound", "Yen", "Dollar"),
+                              InDollars = c(1.104, 1.256, .00926, 1))
+```
+
+Next we want to join together GDP2018 and DollarValue2018 so we can convert all the GDPs to dollars and compare them. There are three kinds of observations we could get - observations in GDP2018 but not DollarValue2018, observations in DollarValue2018 but not GDP2018, and observations in both. Use `help(join)` to pick the variant of `join` that keeps the observations we want. The "Yen" observation won't have a match, and we don't need to keep it. So let's do a `left_join` and list `GDP2018` first, so it keeps matched observations, plus any observations only in GDP2018.
+
+```r
+GDPandExchange <- left_join(GDP2018, DollarValue2018)
+```
+
+The `join` function will automatically detect that the `Currency` variable is shared in both data sets and use it to join them. Generally, you will want to be sure that the set of variables you are joining by uniquely identifies observations in at least one of the data sets you are joining. If you're not sure whether that's true, see [[Determine the observation level of a data set]], or run `join` through the `safe_join` from the `pmdplyr` package.
+
 ## Stata 
 
 **A Quick Prelude About “Master” And “Using” Datasets**
@@ -56,3 +82,7 @@ Note that in this case that the syntax changes from merge 1:1 to merge m:1 where
 #### 1-to-Many 
 
 A one-to-many merge is the opposite of a many to one merge, with multiple observations for the same unit or individual in the using rather than the master data. The only different in the syntax is that it becomes merge 1:m rather than merge m:1. 
+
+#### Many-to-Many
+
+A many-to-many merge is intended for use when there are multiple observations for each combination of the set of merging variables in both master and using data. However, `merge m:m` has strange behavior that is effectively never what you want, and it is not recommended.
