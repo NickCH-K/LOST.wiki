@@ -45,3 +45,5 @@ sysuse auto, clear
 
 table1, by(foreign) vars(price conts \ mpg conts \ weight contn \ length conts) test saving(`output_dir'\\bal_tab.xls, replace)
 ```
+#### Also Consider
+The World Bank's very useful [ietoolkit](https://blogs.worldbank.org/impactevaluations/ie-analytics-introducing-ietoolkit) for Stata has a very flexible command for creating balance tables, iebaltab. You can learn more about how to use it on their [Wiki page on the command](https://dimewiki.worldbank.org/wiki/Iebaltab).
