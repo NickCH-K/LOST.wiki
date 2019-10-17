@@ -1,3 +1,3 @@
-This is a list of the techniques with pages on LOST that do not fit into [[Data Manipulation Techniques]], [[Estimation Techniques]], or [[Data Presentation Techniques]]:
+This is a list of the techniques with pages on LOST that do not fit into any of the other categories.
 
-(Empty for now)
+* [[Import a Foreign Data File]]
