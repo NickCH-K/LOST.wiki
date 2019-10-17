@@ -88,3 +88,10 @@ duplicates tag latitude longitude, g(duplicated_data)
 * of each there are for when I look more closely, I can instead do
 by latitude longitude, sort: g number_of_duplicates_in_this_group = _N
 ```
+
+For especially large datasets the [Gtools](https://gtools.readthedocs.io/en/latest/index.html) version of the various duplicates commands, [gduplicates](https://gtools.readthedocs.io/en/latest/usage/gduplicates/index.html), is a great option
+```stata
+* Recreate the two duplicates tasks from above
+gduplicates report latitude longitude
+gduplicates tag latitude longitude, g(g_duplicated_data)
+```
