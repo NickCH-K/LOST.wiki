@@ -33,7 +33,7 @@ When working with data that has case-identifier variables, like panel data, it's
 # But we will use it to get data, and for our alternate approach
 library(dplyr)
 
-# Get data on storms from dplur
+# Get data on storms from dplyr
 data("storms")
 
 # Each storm should be identified by
@@ -91,6 +91,8 @@ by latitude longitude, sort: g number_of_duplicates_in_this_group = _N
 
 For especially large datasets the [Gtools](https://gtools.readthedocs.io/en/latest/index.html) version of the various duplicates commands, [gduplicates](https://gtools.readthedocs.io/en/latest/usage/gduplicates/index.html), is a great option
 ```stata
+* Install gtools if necessary
+* ssc install gtools
 * Recreate the two duplicates tasks from above
 gduplicates report latitude longitude
 gduplicates tag latitude longitude, g(g_duplicated_data)
