@@ -3,6 +3,7 @@ This is a manually-maintained list of pages that have been linked from elsewhere
 ## Data Manipulation Techniques
 
 * [[Aggregating Statistics | Aggregating Statistics]]
+* [[Collapse a Data Set]]
 
 ## Estimation Techniques
 
@@ -11,6 +12,16 @@ This is a manually-maintained list of pages that have been linked from elsewhere
 * [[Heteroskedasticity-Robust Standard Errors]]
 * [[Jackknife Standard Errors|Jackknife Standard Errors]]
 * [[Tobit Model|Tobit]]
+* [[Average Marginal Effects|average marginal effects]]
+* [[Marginal Effects at the Mean|marginal effects at the mean]]
+* [[Conditional Logit]]
+* [[Mixed Logit]]
+* [[Nested Logit]]
+* [[Hierarchical Bayes Conditional Logit]]
+* [[Cluster-robust Standard Errors|clustered standard errors]].
+* [[Ordered Probit|ordered probit]]
+* [[Ordered Logit|ordered logit]] for an ordinal outcome variable.
+* [[Penalized Regression|penalized regression]].
 
 ## Summary Statistics
 
@@ -63,3 +74,18 @@ None yet
 * [[Handling Vector Data|Handling Vector Data]]
 * [[Spatial Joins|Spatial Join]]
 * [[Spatial Regression Model|Spatial Regression]]
+
+## Presentation
+
+* [[Scatterplot]]
+* [[Styling Scatterplots]]
+* [[Faceted Graphs]]
+* [[Marginal Effects Plots for Discrete Variables|marginal effects plots for discrete variables]]
+
+## Other
+
+* [[Import a Delimited Data File (CSV, TSV)]]
+* [[Import a Fixed-Width Data File]]
+* [[Export Data to a Foreign Format]]
+* [[Set a Working Directory]]
+* [[Power Analysis of Interaction Terms|power analysis for interactions]]
