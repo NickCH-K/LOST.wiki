@@ -6,4 +6,3 @@ This is a list of the data manipulation techniques with pages on LOST:
 * [[Combining Datasets: Overview]]
     * [[Combining Datasets: Vertical Combination]]
     * [[Combining Datasets: Horizontal Combination (Deterministic) (a.k.a. Merge/Join)|Combining Datasets: Horizontal Combination (Deterministic)]]
-* [[Aggregating Statistics | Aggregating Statistics]]
