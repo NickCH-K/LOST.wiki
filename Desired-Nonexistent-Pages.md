@@ -20,7 +20,7 @@ This is a manually-maintained list of pages that have been linked from elsewhere
 * [[Hierarchical Bayes Conditional Logit]]
 * [[Cluster-robust Standard Errors|clustered standard errors]].
 * [[Ordered Probit|ordered probit]]
-* [[Ordered Logit|ordered logit]] for an ordinal outcome variable.
+* [[Ordered Logit|ordered logit]]
 * [[Penalized Regression|penalized regression]].
 
 ## Summary Statistics
