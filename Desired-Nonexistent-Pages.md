@@ -1,5 +1,7 @@
 This is a manually-maintained list of pages that have been linked from elsewhere, or that it would be nice to have, but do not exist yet. Feel free to edit with your own wishes!
 
+If you create one of these pages (or have noticed a link turning from red to blue), please remove it from this list.
+
 ## Data Manipulation Techniques
 
 * [[Aggregating Statistics | Aggregating Statistics]]
