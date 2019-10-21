@@ -14,7 +14,7 @@ For more information about OLS, see [Wikipedia: Ordinary Least Squares](https://
 
 - OLS standard errors assume that the model's error term is [IID](https://en.wikipedia.org/wiki/Independent_and_identically_distributed_random_variables), which may not be true. Consider whether your analysis should use [[heteroskedasticity-robust standard errors|robust standard errors]] or [[cluster-robust standard errors|clustered standard errors]].
 - If your outcome variable is discrete or bounded, then OLS is by nature incorrectly specified. You may want to use [[probit|probit]] or [[logit|logit]] instead for a binary outcome variable, or [[ordered probit|ordered probit]] or [[ordered logit|ordered logit]] for an ordinal outcome variable.
-- If the goal of your analysis is predicting the outcome variable and you have a very long list of predictor variables, you may want to consider using a method that will select a subset of your predictors, like [[penalized regression|penalized regression]].
+- If the goal of your analysis is predicting the outcome variable and you have a very long list of predictor variables, you may want to consider using a method that will select a subset of your predictors. A common way to do this is a penalized regression method like [[Lasso]].
 
 # Implementations
 
