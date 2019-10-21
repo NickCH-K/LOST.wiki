@@ -80,6 +80,7 @@ If you create one of these pages (or have noticed a link turning from red to blu
 
 ## Presentation
 
+* [[Line Graph]]
 * [[Scatterplot]]
 * [[Styling Scatterplots]]
 * [[Faceted Graphs]]
