@@ -64,11 +64,11 @@ If you create one of these pages (or have noticed a link turning from red to blu
 ## Machine Learning Techniques
 
 * [[A-B Testing|A-B Testing]]
-* [[Lasso Technique|Lasso]]
+* [[Lasso|Lasso]]
 * [[Artificial Neural Networks|Neural Nets]]
-* [[Random Forests Technique|Random Forests]]
-* [[Decision Trees Technique|Decision Trees]]
-* [[Nearest Neighbors Technique|Nearest Neighbors]]
+* [[Random Forest|Random Forests]]
+* [[Decision Trees|Decision Trees]]
+* [[Nearest Neighbors Matching|Nearest Neighbors]]
 
 ## Geo-Spatial Techniques
 
