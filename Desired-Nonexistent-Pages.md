@@ -23,7 +23,6 @@ If you create one of these pages (or have noticed a link turning from red to blu
 * [[Cluster-robust Standard Errors|clustered standard errors]].
 * [[Ordered Probit|ordered probit]]
 * [[Ordered Logit|ordered logit]]
-* [[Penalized Regression|penalized regression]].
 
 ## Summary Statistics
 
