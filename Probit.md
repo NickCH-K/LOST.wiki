@@ -49,3 +49,14 @@ probit foreign mpg weight headroom trunk
 * Recover the Marginal Effects (Beta Coefficient in OLS)
 margins, dydx(*)
 ```
+
+## Gretl
+
+```gretl
+# Load auto data
+open auto.gdt
+
+# Run probit using the auto data, with mpg as the outcome variable
+# and headroom, trunk, and weight as predictors
+probit mpg const headroom trunk weight
+```
