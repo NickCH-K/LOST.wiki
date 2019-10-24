@@ -19,14 +19,13 @@ For more information, see [Wikipedia: Fixed Effects Model](https://en.wikipedia.
 
 ## R
 
-We will demonstrate fixed effects in two ways: using `felm` from the `lfe` package, and `lm_robust` from the `estimatr` package. The syntax for the latter is easier, but the package is newer so there may be some remaining issues.
+We will demonstrate fixed effects using `felm` from the `lfe` package. You may also want to consider `lm_robust` from the `estimatr` package. The syntax for the latter is easier, but it is less efficient.
 
-Both packages use the Method of Alternating Projections to "sweep out" the fixed effects and avoid estimating them directly.
+`felm` uses the Method of Alternating Projections to "sweep out" the fixed effects and avoid estimating them directly.
 
 ```r
-# If necessary, install lfe and/or estimatr
+# If necessary, install lfe
 # install.packages('lfe')
-# install.packages('estimatr')
 library(lfe)
 
 # Read in data from the College Scorecard
@@ -48,13 +47,40 @@ fe_model <- felm(earnings_med ~ prop_working | inst_name + year | 0 | inst_name,
 
 # Look at our results
 summary(fe_model)
+```
 
-# To do the same thing with estimatr and lm_robust
-# We instead specify the fixed_effects and clusters options
-library(estimatr)
-fe_model_estimatr <- lm_robust(earnings_med ~ prop_working,
-                               fixed_effects = ~inst_name + year,
-                               clusters = inst_name,
-                               data = df)
-summary(fe_model_estimatr)
+## Stata
+
+We will estimate fixed effects in two ways: using the built in `xtreg`, and `reghdfe`, which is more efficient and better handles multiple levels of fixed effects, but must be downloaded.
+
+```stata
+* Install regdhfe if necessary
+* ssc install reghdfe
+
+* Load in College Scorecard data
+import delimited "https://raw.githubusercontent.com/NickCH-K/LOST/master/Data/Fixed_Effects_in_Linear_Regression/Scorecard.csv", clear
+
+* The missings are written as "NA", let's turn this numeric
+destring count_not_working count_working earnings_med, replace force
+* Calculate the proportion working
+g prop_working = count_working/(count_working + count_not_working)
+
+* xtset requires that the individual identifier be a numeric variable
+encode inst_name, g(name_number)
+
+* Set the data as panel data with xtset
+xtset name_number
+
+* Use xtreg with the "fe" option to run fixed effects
+* Regressing earnings_med on prop_working
+* with fixed effects for name_number (implied by fe)
+* and also year (which we'll add manually with i.year)
+* and standard errors clustered by name_number
+xtreg earnings_med prop_working i.year, fe vce(cluster name_number)
+
+* For reghdfe we don't need to xtset the data. Let's undo that
+xtset, clear
+
+* We specify both sets of fixed effects in absorb()
+reghdfe earnings_med prop_working, absorb(name_number year) vce(cluster inst_name)
 ```
