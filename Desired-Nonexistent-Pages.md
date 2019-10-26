@@ -11,7 +11,9 @@ If you create one of these pages (or have noticed a link turning from red to blu
 
 * [[Generalized Method of Moments (GMM)|Generalized Method of Moments (GMM)]]
 * [[Bootstrap Standard Errors|Bootstrap Standard Errors]]
-* [[Heckman Estimation|Heckman Estimation]]
+* [[Treatment Effect Model]]
+* [[Endogenous Switching Model]]
+* [[Nonparametric Sample Selection Models]]
 * [[Heteroskedasticity-Robust Standard Errors]]
 * [[Jackknife Standard Errors|Jackknife Standard Errors]]
 * [[Tobit Model|Tobit]]
