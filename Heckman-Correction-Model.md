@@ -55,5 +55,30 @@ heck_model <- selection(lfp ~ exper + I(exper^2) + faminc + educ + kids5,
                         Mroz87)
 
 summary(heck_model)
+```
 
+## Stata
+
+```stata
+* Get data from Mroz (1987, Econometrica)
+* which has Panel Study of Income Dynamics data for married women
+import delimited "https://raw.githubusercontent.com/NickCH-K/LOST/master/Data/Heckman_Correction_Model/Mroz87.csv", clear
+
+* First, consider the regression of interest. 
+
+* First consider our selection model
+* We only observe wages for labor force participants (lfp == 1)
+* So we model that as a function of work experience (linear and squared), 
+* income from the rest of the family, education, and number of kids 5 or younger.
+* select(lfp = c.exper##c.exper faminc educ kids5)
+
+* Then we model the regression of interest. We're interested in modeling
+* wage as a function of work experience, education, and whether you're in a city
+* Here, we don't include family income or number of kids, under the assumption that they
+* do not belong in a wage model. These are our exclusion restrictions
+* (note these particular exclusion restrictions might be a little dubious! But hey, 1987.)
+* wage c.exper##c.exper educ city
+
+* Now we run our Heckman model!
+heckman wage c.exper##c.exper educ city, select(lfp = c.exper##c.exper faminc educ kids5)
 ```
