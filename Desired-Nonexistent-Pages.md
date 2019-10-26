@@ -32,7 +32,6 @@ If you create one of these pages (or have noticed a link turning from red to blu
 
 ## Causal Identification Techniques
 
-* [[Fixed Effects Model|Fixed Effects]]
 * [[Random Effects|Random Effects]]
 * [[Instrumental Variables (Two Stage Least Squares)|IV Estimation (2SLS)]]
 * [[Differences in Differences|Diff n Diff Estimation]]
