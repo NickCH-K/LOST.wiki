@@ -16,8 +16,44 @@ For more information, see [Wikipedia: Heckman correction](https://en.wikipedia.o
 
 # Implementations
 
+## Gretl
+
+See [here](http://www.eco.uc3m.es/~ricmora/MICCUA/materials/S25T44_English_handout.pdf) for a demonstration.
+
+## Python
+
+See [here](https://rlhick.people.wm.edu/stories/econ_407_notes_heckman.html) for a demonstration.
+
 ## R
 
-```identifier for language type, see this page: https://github.com/jmm/gfm-lang-ids/wiki/GitHub-Flavored-Markdown-%28GFM%29-language-IDs
-Commented code demonstrating the technique
+```r
+
+# Install sampleSelection package if necessary
+# install.packages('sampleSelection')
+library(sampleSelection)
+
+# Get data from Mroz (1987, Econometrica)
+# which has Panel Study of Income Dynamics data for married women
+data("Mroz87")
+
+# First consider our selection model
+# We only observe wages for labor force participants (lfp == 1)
+# So we model that as a function of work experience (linear and squared), 
+# income from the rest of the family, education, and number of kids 5 or younger.
+# lfp ~ exper + I(exper^2) + faminc + educ + kids5
+
+# Then we model the regression of interest. We're interested in modeling
+# wage as a function of work experience, education, and whether you're in a city
+# Here, we don't include family income or number of kids, under the assumption that they
+# do not belong in a wage model. These are our exclusion restrictions
+# (note these particular exclusion restrictions might be a little dubious! But hey, this paper's from 1987.)
+# wage ~ exper + I(exper^2) + educ + city
+
+# Put them together in a selection() command
+heck_model <- selection(lfp ~ exper + I(exper^2) + faminc + educ + kids5,
+                        wage ~ exper + I(exper^2) + educ + city,
+                        Mroz87)
+
+summary(heck_model)
+
 ```
