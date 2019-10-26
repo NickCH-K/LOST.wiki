@@ -62,6 +62,7 @@ summary(heck_model)
 ```stata
 * Get data from Mroz (1987, Econometrica)
 * which has Panel Study of Income Dynamics data for married women
+* (data via the sampleSelection package in R)
 import delimited "https://raw.githubusercontent.com/NickCH-K/LOST/master/Data/Heckman_Correction_Model/Mroz87.csv", clear
 
 * First, consider the regression of interest. 
