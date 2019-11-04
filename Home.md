@@ -1,3 +1,5 @@
+THE LOST WIKI IS MOVING! If you would like to contribute to LOST, head over to [https://github.com/LOST-STATS/LOST-STATS.github.io](https://github.com/LOST-STATS/LOST-STATS.github.io). Or to read, go to [https://lost-stats.github.io/](https://lost-stats.github.io/).
+
 Welcome to the LOST wiki!
 
 The **Library of Statistical Techniques** is a publicly-editable Wiki with a goal of making it easy to execute statistical techniques in statistical software.
